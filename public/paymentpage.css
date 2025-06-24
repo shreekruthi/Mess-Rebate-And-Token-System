@@ -1,0 +1,138 @@
+body {
+    font-family: Arial, sans-serif;
+     /* Light purple background */
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('img1.jpg'); /* Add the background image */
+    background-size: cover; /* Cover the entire page */
+    background-position: center; /* Center the image */
+    background-attachment: fixed; /* Parallax effect */
+    opacity: 0.3; /* Reduce the opacity of the background image */
+    z-index: -1; /* Place it behind all content */
+}
+
+.payment-container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    text-align: center;
+    /* Removed the outer box */
+    background-color: transparent; /* No background */
+    border: none; /* No border */
+    box-shadow: none; /* No shadow */
+}
+
+h1 {
+    color: #498896; /* Dark purple */
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h3 {
+    color: #498896; /* Medium blue */
+    margin-bottom: 15px;
+}
+
+/* Payment Options Buttons */
+.payment-options {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.payment-options button {
+    background-color: #498896; /* Medium purple */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.payment-options button:hover {
+    background-color: #58a3b3; /* Lighter blue */
+    transform: translateY(-2px);
+}
+
+.payment-options button:active {
+    background-color: #367280; /* Darker shade on click */
+}
+
+/* Payment Forms */
+.payment-form {
+    margin-top: 20px;
+    padding: 10px;
+    /* Removed the outer box */
+    background-color: transparent; /* No background */
+    border: none; /* No border */
+    box-shadow: none; /* No shadow */
+}
+
+.payment-form label {
+    font-weight: bold;
+    display: block;
+    margin: 10px 0 5px;
+    color: #333;
+}
+
+.payment-form input {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    margin-bottom: 0px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+.payment-form button {
+    background-color: #498896; /* Purple */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.payment-form button:hover {
+    background-color: #367280; /* Darker purple */
+}
+
+.payment-form button:active {
+    background-color: #58a3b3; /* Deep purple */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .payment-container {
+        width: 90%;
+        padding: 15px;
+    }
+
+    .payment-options button {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+
+    .payment-form input {
+        width: 100%;
+    }
+}

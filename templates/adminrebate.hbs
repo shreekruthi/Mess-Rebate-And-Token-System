@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Rebate - {{student.username}}</title>
+    <link rel="stylesheet" href="/adminrebate.css">
+    <link rel="stylesheet" href="/header.css">
+</head>
+<header>
+
+        <nav id="navbar"> <!-- Add an ID to the nav -->
+            <a href="/adminhome" class="logo">Mess Rebate And Token System</a>
+
+              <ul>
+                <li><a href="/adminhome">Home</a></li>
+                <li><a href="/adminmenu">Menu</a></li>
+                <li><a href="/adminfeedback">Feedback</a></li>
+                <li><a href="/adminnotification">Notification</a></li>
+                <li><a href="/admin-student-list">Rebates</a></li>
+                <li><a href="/adminsearch">Attendance</a></li>
+                <li><a href="/adminform">Forms</a></li>
+            </ul>
+
+
+        </nav>
+    </header>
+<body>
+    <h1>Rebate Details for {{student.username}}</h1>
+
+<div class="rebate-details">
+    <p><strong>Absent Days:</strong> {{absentDays}}</p>
+    <p><strong>Rebate Amount (₹):</strong> ₹{{rebateAmount}}</p>
+
+    
+
+    {{#if rebateForm}} <!-- Check if rebateForm exists -->
+        
+
+        <!-- Show 'Pay Now' button if the rebate is not paid -->
+        {{#unless (eq rebateForm.status "Paid")}}
+            <form action="/payment-page/{{student.username}}" method="GET">
+            
+                <button type="submit">Pay Now</button>
+            </form>
+        {{else}}
+            <p><strong>Status:</strong> Payment Processed</p>
+        {{/unless}}
+    {{else}}
+        <p>No rebate form found for this student.</p> <!-- Handle missing rebateForm -->
+    {{/if}}
+
+</div>
+
+
+</body>
+
+</html>

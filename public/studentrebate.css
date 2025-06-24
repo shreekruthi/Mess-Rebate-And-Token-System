@@ -1,0 +1,132 @@
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    min-height: 100vh; /* Full-page height */
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('img1.jpg'); /* Add the background image */
+    background-size: cover; /* Cover the entire page */
+    background-position: center; /* Center the image */
+    background-attachment: fixed; /* Parallax effect */
+    opacity: 0.3; /* Reduce the opacity of the background image */
+    z-index: -1; /* Place it behind all content */
+}
+
+h1 {
+    font-size: 2em;
+    color: #498896; /* Dark purple */
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Rebate Details Section */
+.rebate-details {
+    background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent white */
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 80%;
+    max-width: 600px;
+    text-align: center;
+}
+
+.rebate-details p {
+    font-size: 1.1em;
+    margin: 10px 0;
+}
+
+.rebate-details h3 {
+    font-size: 1.5em;
+    color: #498896;
+    margin-top: 20px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 5px;
+    text-align: center;
+}
+
+/* Bank Details Form */
+form {
+    margin-top: 20px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+form label {
+    font-size: 1.1em;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+form input {
+    padding: 10px;
+    font-size: 1em;
+    width: 80%;
+    max-width: 400px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    transition: border 0.3s ease;
+}
+
+form input:focus {
+    border-color: #498896;
+    outline: none;
+}
+
+button {
+    background-color: #498896; /* Medium purple */
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 20px;
+    width: 80%;
+    max-width: 400px;
+}
+
+button:hover {
+    background-color: #58a3b3; /* Lighter blue on hover */
+    transform: translateY(-2px);
+}
+
+button:active {
+    background-color: #367280; /* Darker shade on click */
+    transform: translateY(0);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .rebate-details {
+        width: 95%;
+    }
+
+    button {
+        width: 100%;
+        text-align: center;
+    }
+
+    form input {
+        width: 100%;
+    }
+}

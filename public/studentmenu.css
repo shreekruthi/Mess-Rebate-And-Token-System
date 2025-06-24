@@ -1,0 +1,112 @@
+/* General Styles */
+body {
+    font-family: 'Garamond', 'Georgia', serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    position: relative; /* Establish stacking context */
+    background-image: url('img1.jpg'); /* Background image */
+    background-size: cover; /* Cover the entire area */
+    background-position: center; /* Center the background image */
+    background-attachment: fixed; /* Keep the background fixed */
+    z-index: 0; /* Ensure content appears above the background */
+}
+
+/* Full Background Overlay with Opacity */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('img1.jpg'); /* Use the same background image */
+    background-size: cover; /* Ensure the image covers the entire area */
+    background-position: center; /* Center the background image */
+    opacity: 0.3; /* Apply opacity to the image */
+    z-index: -1; /* Place the overlay behind the content */
+}
+
+/* Content Styling */
+h1, h2, ul, #printButton {
+    position: relative;
+    z-index: 1; /* Ensure content appears above background */
+}
+
+h1 {
+    text-align: center;
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 24px;
+    color: #498896;
+    margin-bottom: 10px;
+    margin-top: 30px;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li.h {
+    font-size: 18px;
+    margin-bottom: 10px;
+    padding: 10px; /* Increase padding for better readability */
+    color: #333; /* Text color */
+    background-color: rgba(255, 255, 255, 0.7); /* Translucent white background */
+    border-radius: 8px; /* Rounded corners for list items */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+/* Print Button Styling */
+#printButton {
+    background-color: #498896;
+    color: white;
+    font-size: 16px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    align-self: center; /* Centers the button horizontally */
+    transition: background-color 0.3s ease;
+    z-index: 1; /* Ensure button appears above background */
+}
+
+#printButton:hover {
+    background-color: #3e7784;
+}
+
+/* Ensure the button stays at the bottom */
+body > #printButton {
+    margin-top: auto;
+    margin-bottom: 20px; /* Space below the button */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    li {
+        font-size: 16px;
+    }
+
+    #printButton {
+        font-size: 14px;
+    }
+}

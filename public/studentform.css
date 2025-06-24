@@ -1,0 +1,30 @@
+form {
+    margin-bottom: 30px;
+  }
+  label {
+    display: block;
+    margin: 8px 0 4px;
+  }
+  input, button {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+  }
+  tr:hover { background-color: #f1f1f1; }
+  button {
+    background-color: #498896;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+  button:hover { background-color: #529aab; }

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Feedback - Mess Rebate and Token System</title>
+    <link rel="stylesheet" href="/adminform.css">
+    <link rel="stylesheet" href="/header.css">
+
+
+
+</head>
+<header>
+
+        <nav id="navbar"> <!-- Add an ID to the nav -->
+            <a href="/adminhome" class="logo">Mess Rebate And Token System</a>
+
+              <ul>
+                <li><a href="/adminhome">Home</a></li>
+                <li><a href="/adminmenu">Menu</a></li>
+                <li><a href="/adminfeedback">Feedback</a></li>
+                <li><a href="/adminnotification">Notification</a></li>
+                <li><a href="/admin-student-list">Rebates</a></li>
+                <li><a href="/adminsearch">Attendance</a></li>
+                <li><a href="/adminform">Forms</a></li>
+            </ul>
+
+
+        </nav>
+    </header>
+<body>
+  <h1>Submitted Rebate Forms</h1>
+  <table>
+    <tr>
+      {{!-- <th>Username</th> --}}
+      <th>Name</th>
+      <th>From Date</th>
+      <th>To Date</th>
+      <th>Status</th>
+      <th>Outpass</th>
+      <th>Action</th>
+    </tr>
+    {{#each forms}}
+    <tr>
+      {{!-- <td>{{this.studentId.username}}</td> --}}
+      <td>{{this.name}}</td>
+      <td>{{this.fromDate}}</td>
+      <td>{{this.toDate}}</td>
+      <td>{{this.status}}</td>
+      {{!-- <td><a href="/uploads/{{this.outpass}}" target="_blank">View Outpass</a></td> --}}
+      <td><a href="/uploads/{{this.outpass}}" target="_blank">View Outpass</a></td>
+      <td>
+        {{#if (eq this.status "Pending")}}
+          <form action="/approveform/{{this._id}}" method="POST">
+            <button type="submit">Approve</button>
+          </form>
+        {{else}}
+          Approved
+        {{/if}}
+      </td>
+    </tr>
+    {{/each}}
+  </table>
+</body>
+ <footer>
+        <p>&copy; 2024 Mess Rebate and Token System</p>
+    </footer>
+</html>

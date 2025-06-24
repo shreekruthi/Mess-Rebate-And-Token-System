@@ -1,0 +1,111 @@
+/* General styles */
+body {
+    font-family: Arial, sans-serif; /* Use a clean font */
+    background-color: #f9f9f9; /* Light background */
+    margin: 0; /* Remove default margin */
+    padding: 20px; /* Add padding around the body */
+    position: relative; /* For positioning the background image */
+    min-height: 100vh; /* Ensure body covers full height */
+}
+
+body::before {
+    content: ""; /* Pseudo-element for background overlay */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('img1.jpg'); /* Add the background image */
+    background-size: cover; /* Cover the entire page */
+    background-position: center; /* Center the image */
+    background-attachment: fixed; /* Fix the background for parallax effect */
+    opacity: 0.3; /* Reduce opacity for lighter background */
+    z-index: -1; /* Ensure it is behind the content */
+}
+
+h1 {
+    text-align: center; /* Center the main title */
+    margin-top: 20px; /* Space from the top */
+    font-size: 2.5em; /* Larger font size */
+}
+
+h2 {
+    font-family: 'Garamond', 'Georgia', serif;
+}
+
+/* Table styles */
+table {
+    width: 90%; /* Responsive width */
+    max-width: 800px; /* Limit max width */
+    margin: 20px auto; /* Center the table and add margin */
+    border-collapse: collapse; /* Merge border lines */
+    background-color: white; /* White background for the table */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    border-radius: 8px; /* Rounded corners */
+    overflow: hidden; /* Clip corners */
+    border: 2px solid #498896; /* Visible border around the table */
+}
+
+th, td {
+    border: 1px solid #498896; /* Border color for cells */
+    padding: 15px; /* Padding for cells */
+    text-align: left; /* Align text to the left */
+    line-height: 1.6; /* Space between lines */
+}
+
+td {
+    background-color: #fff; /* White background for data cells */
+}
+
+/* New styles for the form table */
+table form {
+    margin: 0; /* Remove margin */
+}
+
+input[type="text"], select {
+    width: 90%; /* Responsive width for input and select */
+    max-width: 300px; /* Limit max width */
+    padding: 10px; /* Padding for input fields */
+    margin: 5px 0; /* Margin for spacing */
+    border: 1px solid #ddd; /* Light border */
+    border-radius: 5px; /* Rounded corners */
+}
+
+button {
+    background-color: #498896; /* Match logo color */
+    color: white; /* White text */
+    border: none; /* Remove border */
+    border-radius: 5px; /* Rounded corners for buttons */
+    padding: 8px 15px; /* Padding for button size */
+    cursor: pointer; /* Pointer cursor on hover */
+    transition: background-color 0.3s ease; /* Smooth background color transition */
+    margin-top: 10px; /* Space above button */
+}
+
+button:hover {
+    background-color: #366c6d; /* Darker shade on hover */
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 24px; /* Smaller font for smaller screens */
+    }
+
+    h2 {
+        font-size: 22px; /* Smaller font for smaller screens */
+    }
+
+    table {
+        width: 95%; /* Increase width for small screens */
+    }
+
+    button {
+        padding: 10px; /* Increased padding for easier tapping */
+        font-size: 16px; /* Larger font for buttons */
+    }
+
+    input[type="text"], select {
+        width: 95%; /* Increase width for input fields */
+    }
+}

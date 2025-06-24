@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Page</title>
+    <link rel="stylesheet" href="/paymentpage.css">
+    <link rel="stylesheet" href="/header.css">
+</head>
+<body>
+    <header>
+        <nav id="navbar">
+            <a href="/adminhome" class="logo">Mess Rebate And Token System</a>
+            <ul>
+                <li><a href="/adminhome">Home</a></li>
+                <li><a href="/adminmenu">Menu</a></li>
+                <li><a href="/adminfeedback">Feedback</a></li>
+                <li><a href="/adminnotification">Notification</a></li>
+                <li><a href="/admin-student-list">Rebates</a></li>
+                <li><a href="/adminsearch">Attendance</a></li>
+                <li><a href="/adminform">Forms</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="payment-container">
+        <h1>Payment for Rebate</h1>
+        <h3>Student Details</h3>
+        <p><strong>Rebate Amount (₹):</strong> ₹{{rebateAmount}}</p
+        <p><strong>Bank Account Number:</strong> {{rebateForm.accountNumber}}</p>
+        <p><strong>IFSC Code:</strong> {{rebateForm.ifscCode}}</p>
+        <p><strong>Banking Name:</strong> {{rebateForm.bankName}}</p>
+        <p><strong>Status:</strong> {{rebateForm.status}}</p>
+        
+        <!-- Payment Options -->
+        <div class="payment-options">
+            <h3>Select Payment Method</h3>
+            <button onclick="showForm('credit-card')">Credit Card</button>
+            <button onclick="showForm('debit-card')">Debit Card</button>
+            <button onclick="showForm('upi')">UPI</button>
+        </div>
+
+        <!-- Credit Card Form -->
+        <div id="credit-card-form" class="payment-form" style="display: none;">
+            <h3>Credit Card Payment</h3>
+            <form action="/process-credit-card-payment" method="POST">
+                <label for="card-number">Card Number:</label>
+                <input type="text" id="card-number" name="card-number" required><br><br>
+
+                <label for="cardholder-name">Cardholder Name:</label>
+                <input type="text" id="cardholder-name" name="cardholder-name" required><br><br>
+
+                <label for="cvv">CVV:</label>
+                <input type="text" id="cvv" name="cvv" required><br><br>
+
+                <label for="expiry-date">Expiry Date (MM/YY):</label>
+                <input type="text" id="expiry-date" name="expiry-date" required><br><br>
+
+                <button type="submit">Pay Now</button>
+            </form>
+        </div>
+
+        <!-- Debit Card Form -->
+        <div id="debit-card-form" class="payment-form" style="display: none;">
+            <h3>Debit Card Payment</h3>
+            <form action="/process-debit-card-payment" method="POST">
+                <label for="debit-card-number">Card Number:</label>
+                <input type="text" id="debit-card-number" name="debit-card-number" required><br><br>
+
+                <label for="debit-cardholder-name">Cardholder Name:</label>
+                <input type="text" id="debit-cardholder-name" name="debit-cardholder-name" required><br><br>
+
+                <label for="debit-cvv">CVV:</label>
+                <input type="text" id="debit-cvv" name="debit-cvv" required><br><br>
+
+                <label for="debit-expiry-date">Expiry Date (MM/YY):</label>
+                <input type="text" id="debit-expiry-date" name="debit-expiry-date" required><br><br>
+
+                <button type="submit">Pay Now</button>
+            </form>
+        </div>
+
+        <!-- UPI Form -->
+        <div id="upi-form" class="payment-form" style="display: none;">
+            <h3>UPI Payment</h3>
+            <form action="/process-upi-payment" method="POST">
+                <label for="upi-id">UPI ID:</label>
+                <input type="text" id="upi-id" name="upi-id" required><br><br>
+
+                <label for="upi-pin">UPI PIN:</label>
+                <input type="password" id="upi-pin" name="upi-pin" required><br><br>
+
+                <button type="submit">Pay Now</button>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        // Function to show the selected payment form and hide others
+        function showForm(paymentMethod) {
+            // Hide all forms
+            document.getElementById('credit-card-form').style.display = 'none';
+            document.getElementById('debit-card-form').style.display = 'none';
+            document.getElementById('upi-form').style.display = 'none';
+
+            // Show selected form
+            if (paymentMethod === 'credit-card') {
+                document.getElementById('credit-card-form').style.display = 'block';
+            } else if (paymentMethod === 'debit-card') {
+                document.getElementById('debit-card-form').style.display = 'block';
+            } else if (paymentMethod === 'upi') {
+                document.getElementById('upi-form').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
