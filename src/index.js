@@ -51,13 +51,27 @@ app.use(session({
 app.use('/uploads', express.static(path.join(__dirname, 'public', 'uploads')));
 
 // Update your storage configuration
+// const storage = multer.diskStorage({
+//     destination: (req, file, cb) => {
+//         cb(null, "C:\\Users\\SRIKRUTHA\\Downloads\\SE(F) (5) (1)\\public\\uploads");
+
+//     },
+//     filename: (req, file, cb) => cb(null, Date.now() + "-" + file.originalname),
+// });
+const fs = require("fs");
+const uploadsDir = path.join(__dirname, "public", "uploads");
+
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
+}
+
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-        // Change this path to your desired directory
-        cb(null, "C:\\Users\\SRIKRUTHA\\Downloads\\SE(F) (5) (1)\\public\\uploads");
-
+        cb(null, path.join(__dirname, "public", "uploads"));
     },
-    filename: (req, file, cb) => cb(null, Date.now() + "-" + file.originalname),
+    filename: (req, file, cb) => {
+        cb(null, Date.now() + "-" + file.originalname);
+    },
 });
 
 const upload = multer({ storage });
