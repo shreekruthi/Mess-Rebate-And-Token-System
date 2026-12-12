@@ -1,7 +1,8 @@
 const mongoose = require("mongoose");
 
 // Common MongoDB Atlas URI for all collections
-const dbUri = "mongodb+srv://shreekruthiredd07:Kruthi%4012345@messrebatecluster.cezeiye.mongodb.net/?retryWrites=true&w=majority&appName=MessRebateCluster";
+const dbUri = process.env.MONGO_URI;
+if (!dbUri) throw new Error("MONGO_URI is required");
 
 
 // Shared connection
