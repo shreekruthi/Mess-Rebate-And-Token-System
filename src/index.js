@@ -41,8 +41,9 @@ hbs.registerHelper('calculateRebate', function(absentDays) {
 
 // Session setup
 // Session setup with cookie options
+if (!process.env.SESSION_SECRET) throw new Error("SESSION_SECRET is required");
 app.use(session({
-    secret: 'yourSecretKey',
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false, // Ensure session is not created unless needed
     cookie: { maxAge: 24 * 60 * 60 * 1000 } // 1-day session
